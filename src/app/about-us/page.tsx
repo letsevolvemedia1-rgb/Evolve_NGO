@@ -13,7 +13,7 @@ export default function AboutUsPage() {
             <IdentitySection />
             <AboutImpactSection />
             <ProjectLocationsSection />
-            <ProjectReportsSection />
+            {/* <ProjectReportsSection /> */}
         </main>
     );
 }
