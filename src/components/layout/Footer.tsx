@@ -228,7 +228,7 @@ export function Footer() {
 
               <div className="flex gap-3 mt-5 md:justify-end">
                 <a
-                  href="#"
+                  href="https://www.facebook.com/profile.php?id=100086502872495"
                   className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform"
                   aria-label="Facebook"
                 >
@@ -241,7 +241,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://twitter.com/LetsEvolveOffi2"
                   className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform"
                   aria-label="Twitter"
                 >
@@ -254,7 +254,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://www.instagram.com/evolve_sangh_foundation?igsh=MXQwamptOXN3b3ZyYg%3D%3D&utm_source=qr"
                   className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform"
                   aria-label="Instagram"
                 >
@@ -267,7 +267,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://www.linkedin.com/company/evolve-sangh-foundation/about/?viewAsMember=true"
                   className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform"
                   aria-label="LinkedIn"
                 >
@@ -280,7 +280,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="#"
+                  href="https://www.youtube.com/c/Evolve_108"
                   className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform"
                   aria-label="YouTube"
                 >

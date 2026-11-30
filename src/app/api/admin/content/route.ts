@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   const page = req.nextUrl.searchParams.get("page");
-  const all = readAllContent();
+  const all = await readAllContent();
   const result = page ? all.filter((e) => e.page === page) : all;
   return NextResponse.json(result);
 }
@@ -16,7 +16,7 @@ export async function PATCH(req: NextRequest) {
   if (!key || value === undefined) {
     return NextResponse.json({ error: "Missing key or value" }, { status: 400 });
   }
-  const ok = writeContent(key, value);
+  const ok = await writeContent(key, value);
   if (!ok) return NextResponse.json({ error: "Key not found" }, { status: 404 });
   revalidatePath("/", "layout");
   return NextResponse.json({ success: true });

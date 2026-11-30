@@ -1,27 +1,22 @@
 import { NextResponse } from "next/server";
 
-import { parseInquiryFilters } from "@/lib/admin-filters";
+import { filterInquiries, parseInquiryFilters } from "@/lib/admin-filters";
 import { isDatabaseConfigured } from "@/lib/form-submissions";
-import { prisma } from "@/lib/prisma";
+import { listEngagementInquiries } from "@/lib/google-sheets";
 
 export async function GET(request: Request) {
   if (!isDatabaseConfigured()) {
-    return NextResponse.json({ error: "Database is not configured." }, { status: 503 });
+    return NextResponse.json({ error: "Google Sheets database is not configured." }, { status: 503 });
   }
 
   const params = new URL(request.url).searchParams;
-  const { where, pagination } = parseInquiryFilters(params);
+  const { filter, pagination } = parseInquiryFilters(params);
 
   try {
-    const [total, rows] = await Promise.all([
-      prisma.engagementInquiry.count({ where }),
-      prisma.engagementInquiry.findMany({
-        where,
-        orderBy: { createdAt: "desc" },
-        skip: pagination.skip,
-        take: pagination.take,
-      }),
-    ]);
+    const allRows = await listEngagementInquiries();
+    const filtered = filterInquiries(allRows, filter);
+    const total = filtered.length;
+    const rows = filtered.slice(pagination.skip, pagination.skip + pagination.take);
 
     return NextResponse.json({ total, page: pagination.page, pageSize: pagination.pageSize, rows });
   } catch (error) {

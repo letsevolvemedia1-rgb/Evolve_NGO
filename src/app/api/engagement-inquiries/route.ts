@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 
 import { readCaptchaToken, validateEngagementInquiry, isDatabaseConfigured } from "@/lib/form-submissions";
-import { prisma } from "@/lib/prisma";
+import { createEngagementInquiry } from "@/lib/google-sheets";
 import { isTurnstileConfigured, verifyTurnstileToken } from "@/lib/turnstile";
 
 export async function POST(request: Request) {
   if (!isDatabaseConfigured()) {
     return NextResponse.json(
-      { error: "Database is not configured yet. Set DATABASE_URL and DIRECT_URL first." },
+      { error: "Google Sheets database is not configured yet." },
       { status: 503 },
     );
   }
@@ -36,9 +36,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: captchaVerification.error }, { status: 400 });
     }
 
-    await prisma.engagementInquiry.create({
-      data: validation.data,
-    });
+    await createEngagementInquiry(validation.data);
 
     return NextResponse.json({ ok: true });
   } catch (error) {

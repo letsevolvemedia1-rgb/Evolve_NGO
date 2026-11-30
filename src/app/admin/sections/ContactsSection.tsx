@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import type { SubmissionStatus } from "@prisma/client";
+import type { SubmissionStatus } from "@/lib/types";
 
 import {
   DataTable,

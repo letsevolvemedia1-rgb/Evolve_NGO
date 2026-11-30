@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 
+import {
+  appendHeritageWalkRegistration,
+  isGoogleSheetsConfigured,
+} from "@/lib/google-sheets";
+import { HERITAGE_WALK_REGISTRATION_OPEN } from "@/data/heritage-walk-selected-students";
+
 export type HeritageWalkRegistrationPayload = {
   fullName: string;
   email: string;
@@ -27,6 +33,16 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[0-9+\-\s()]{7,20}$/;
 
 export async function POST(request: Request) {
+  if (!HERITAGE_WALK_REGISTRATION_OPEN) {
+    return NextResponse.json(
+      {
+        error:
+          "Registrations for Heritage Walk 2026 are now closed. Please view the Selected Students announcement on the Heritage Walk page.",
+      },
+      { status: 403 },
+    );
+  }
+
   try {
     const body = (await request.json()) as Partial<HeritageWalkRegistrationPayload>;
 
@@ -89,35 +105,45 @@ export async function POST(request: Request) {
       motivation: motivation || "Eager to explore Indian heritage, spirituality, and culture.",
     };
 
-    // Google Sheets Integration
-    const webhookUrl =
-      process.env.GOOGLE_SHEET_WEBHOOK_URL ||
-      process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
-      process.env.NEXT_PUBLIC_GOOGLE_SHEETS_WEBHOOK_URL ||
-      DEFAULT_WEBHOOK_URL;
+    // Google Sheets Integration (direct Service Account API first, webhook fallback)
+    if (isGoogleSheetsConfigured()) {
+      await appendHeritageWalkRegistration({
+        registrationId,
+        registeredAt,
+        fullName,
+        email,
+        phone,
+        college,
+        courseYear,
+        rollNumber,
+        city: rowData.city,
+        address: rowData.address,
+        motivation: rowData.motivation,
+      });
+    } else {
+      const webhookUrl =
+        process.env.GOOGLE_SHEET_WEBHOOK_URL ||
+        process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
+        process.env.NEXT_PUBLIC_GOOGLE_SHEETS_WEBHOOK_URL ||
+        DEFAULT_WEBHOOK_URL;
 
-    let sheetSyncStatus = "not_configured";
+      if (webhookUrl) {
+        try {
+          const sheetResponse = await fetch(webhookUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(rowData),
+            redirect: "follow",
+          });
 
-    if (webhookUrl) {
-      try {
-        const sheetResponse = await fetch(webhookUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(rowData),
-          redirect: "follow",
-        });
-
-        if (sheetResponse.ok) {
-          sheetSyncStatus = "synced";
-        } else {
-          sheetSyncStatus = "webhook_error";
-          console.warn("Google Sheets webhook returned status:", sheetResponse.status);
+          if (!sheetResponse.ok) {
+            console.warn("Google Sheets webhook returned status:", sheetResponse.status);
+          }
+        } catch (webhookErr) {
+          console.error("Failed to post to Google Sheets webhook:", webhookErr);
         }
-      } catch (webhookErr) {
-        sheetSyncStatus = "network_error";
-        console.error("Failed to post to Google Sheets webhook:", webhookErr);
       }
     }
 

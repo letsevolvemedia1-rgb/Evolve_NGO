@@ -1,10 +1,8 @@
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-import { DonationStatus } from "@prisma/client";
-
 import { isDatabaseConfigured } from "@/lib/form-submissions";
-import { prisma } from "@/lib/prisma";
+import { updateDonationStatusById } from "@/lib/google-sheets";
 
 type VerifyPayload = {
   donationIntentId?: string;
@@ -83,15 +81,13 @@ export async function POST(request: Request) {
 
     if (isDatabaseConfigured() && donationIntentId) {
       try {
-        await prisma.donationIntent.update({
-          where: { id: donationIntentId },
-          data: {
-            status: DonationStatus.COMPLETED,
-            notes: `razorpay_order_id:${orderId}; razorpay_payment_id:${paymentId}; razorpay_signature:${signature}`,
-          },
-        });
+        await updateDonationStatusById(
+          donationIntentId,
+          "COMPLETED",
+          `razorpay_order_id:${orderId}; razorpay_payment_id:${paymentId}; razorpay_signature:${signature}`,
+        );
       } catch (dbError) {
-        console.error("donation-intents verify DB update failed (non-blocking)", dbError);
+        console.error("donation-intents verify Google Sheets update failed (non-blocking)", dbError);
       }
     }
 

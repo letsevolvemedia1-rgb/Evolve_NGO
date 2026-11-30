@@ -1,28 +1,22 @@
 import { NextResponse } from "next/server";
 
-import { parseDonationFilters } from "@/lib/admin-filters";
+import { filterDonations, parseDonationFilters } from "@/lib/admin-filters";
 import { isDatabaseConfigured } from "@/lib/form-submissions";
-import { prisma } from "@/lib/prisma";
+import { listDonationIntents } from "@/lib/google-sheets";
 
 export async function GET(request: Request) {
   if (!isDatabaseConfigured()) {
-    return NextResponse.json({ error: "Database is not configured." }, { status: 503 });
+    return NextResponse.json({ error: "Google Sheets database is not configured." }, { status: 503 });
   }
 
   const params = new URL(request.url).searchParams;
-  const { where, pagination } = parseDonationFilters(params);
+  const { filter, pagination } = parseDonationFilters(params);
 
   try {
-    const [total, rows] = await Promise.all([
-      prisma.donationIntent.count({ where }),
-      prisma.donationIntent.findMany({
-        where,
-        include: { campaign: { select: { title: true, causeCode: true, slug: true } } },
-        orderBy: { createdAt: "desc" },
-        skip: pagination.skip,
-        take: pagination.take,
-      }),
-    ]);
+    const allRows = await listDonationIntents();
+    const filtered = filterDonations(allRows, filter);
+    const total = filtered.length;
+    const rows = filtered.slice(pagination.skip, pagination.skip + pagination.take);
 
     return NextResponse.json({ total, page: pagination.page, pageSize: pagination.pageSize, rows });
   } catch (error) {

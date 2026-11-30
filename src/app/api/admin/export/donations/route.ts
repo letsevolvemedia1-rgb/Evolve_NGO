@@ -2,12 +2,13 @@ import { NextResponse } from "next/server";
 
 import {
   DONATION_COLUMNS,
+  filterDonations,
   parseDonationFilters,
   MAX_PAGE_SIZE,
 } from "@/lib/admin-filters";
 import { buildWorkbookBuffer, exportFilename } from "@/lib/excel-export";
 import { isDatabaseConfigured } from "@/lib/form-submissions";
-import { prisma } from "@/lib/prisma";
+import { listDonationIntents } from "@/lib/google-sheets";
 
 export const dynamic = "force-dynamic";
 
@@ -15,19 +16,15 @@ const MAX_ROWS = 50000;
 
 export async function GET(request: Request) {
   if (!isDatabaseConfigured()) {
-    return NextResponse.json({ error: "Database is not configured." }, { status: 503 });
+    return NextResponse.json({ error: "Google Sheets database is not configured." }, { status: 503 });
   }
 
   const params = new URL(request.url).searchParams;
-  const { where } = parseDonationFilters(params);
+  const { filter } = parseDonationFilters(params);
 
   try {
-    const rows = await prisma.donationIntent.findMany({
-      where,
-      include: { campaign: { select: { title: true, causeCode: true, slug: true } } },
-      orderBy: { createdAt: "desc" },
-      take: MAX_ROWS,
-    });
+    const allRows = await listDonationIntents();
+    const rows = filterDonations(allRows, filter).slice(0, MAX_ROWS);
 
     const buffer = await buildWorkbookBuffer({
       sheetName: "Donations",
