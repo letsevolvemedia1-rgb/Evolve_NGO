@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import type { DonationStatus } from "@prisma/client";
+import type { DonationStatus } from "@/lib/types";
 
 import {
   DataTable,

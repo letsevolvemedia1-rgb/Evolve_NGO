@@ -4,7 +4,7 @@ import {
   validateDonationIntent,
   isDatabaseConfigured,
 } from "@/lib/form-submissions";
-import { prisma } from "@/lib/prisma";
+import { createDonationIntent } from "@/lib/google-sheets";
 
 const campaignMetadata: Record<
   string,
@@ -102,51 +102,29 @@ export async function POST(request: Request) {
 
     if (isDatabaseConfigured()) {
       try {
-        const campaign =
-          validation.data.causeCode && campaignConfig
-            ? await prisma.campaign.upsert({
-                where: { causeCode: validation.data.causeCode },
-                update: {
-                  slug: campaignConfig.slug,
-                  title: campaignConfig.title,
-                  formTitle: campaignConfig.formTitle,
-                },
-                create: {
-                  causeCode: validation.data.causeCode,
-                  slug: campaignConfig.slug,
-                  title: campaignConfig.title,
-                  formTitle: campaignConfig.formTitle,
-                },
-                select: { id: true, title: true },
-              })
-            : null;
-        persistedCampaignTitle = campaign?.title ?? null;
-
-        const createdIntent = await prisma.donationIntent.create({
-          data: {
-            donorName: validation.data.donorName,
-            email: validation.data.email,
-            phone: validation.data.phone,
-            amountInr: validation.data.amountInr,
-            dateOfBirth: validation.data.dateOfBirth,
-            panNumber: validation.data.panNumber,
-            country: validation.data.country,
-            state: validation.data.state,
-            city: validation.data.city,
-            address: validation.data.address,
-            pincode: validation.data.pincode,
-            consentToContact: validation.data.consentToContact,
-            campaignId: campaign?.id ?? null,
-            campaignLabel: campaign?.title ?? campaignConfig?.title ?? null,
-            notes: `razorpay_order_id:${orderPayload.id}`,
-          },
-          select: { id: true },
+        persistedCampaignTitle = campaignConfig?.title ?? null;
+        const createdIntent = await createDonationIntent({
+          causeCode: validation.data.causeCode,
+          campaignTitle: persistedCampaignTitle,
+          donorName: validation.data.donorName,
+          email: validation.data.email,
+          phone: validation.data.phone,
+          amountInr: validation.data.amountInr,
+          dateOfBirth: validation.data.dateOfBirth,
+          panNumber: validation.data.panNumber,
+          country: validation.data.country,
+          state: validation.data.state,
+          city: validation.data.city,
+          address: validation.data.address,
+          pincode: validation.data.pincode,
+          consentToContact: validation.data.consentToContact,
+          notes: `razorpay_order_id:${orderPayload.id}`,
         });
 
         donationIntentId = createdIntent.id;
       } catch (dbError) {
         console.error(
-          "donation-intents DB write failed (non-blocking)",
+          "donation-intents Google Sheets write failed (non-blocking)",
           dbError,
         );
       }

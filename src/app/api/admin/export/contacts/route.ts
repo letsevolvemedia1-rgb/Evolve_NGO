@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 
-import { CONTACT_COLUMNS, parseContactFilters } from "@/lib/admin-filters";
+import { CONTACT_COLUMNS, filterContacts, parseContactFilters } from "@/lib/admin-filters";
 import { buildWorkbookBuffer, exportFilename } from "@/lib/excel-export";
 import { isDatabaseConfigured } from "@/lib/form-submissions";
-import { prisma } from "@/lib/prisma";
+import { listContactSubmissions } from "@/lib/google-sheets";
 
 export const dynamic = "force-dynamic";
 
@@ -11,18 +11,15 @@ const MAX_ROWS = 50000;
 
 export async function GET(request: Request) {
   if (!isDatabaseConfigured()) {
-    return NextResponse.json({ error: "Database is not configured." }, { status: 503 });
+    return NextResponse.json({ error: "Google Sheets database is not configured." }, { status: 503 });
   }
 
   const params = new URL(request.url).searchParams;
-  const { where } = parseContactFilters(params);
+  const { filter } = parseContactFilters(params);
 
   try {
-    const rows = await prisma.contactSubmission.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-      take: MAX_ROWS,
-    });
+    const allRows = await listContactSubmissions();
+    const rows = filterContacts(allRows, filter).slice(0, MAX_ROWS);
 
     const buffer = await buildWorkbookBuffer({
       sheetName: "Contacts",

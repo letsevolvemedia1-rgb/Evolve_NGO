@@ -1,13 +1,17 @@
 import "server-only";
 
-import {
-  type Prisma,
-  DonationStatus,
-  InquiryType,
-  SubmissionStatus,
-} from "@prisma/client";
-
 import type { ExportColumn } from "@/lib/excel-export";
+import {
+  DONATION_STATUS_VALUES,
+  INQUIRY_TYPE_VALUES,
+  SUBMISSION_STATUS_VALUES,
+  type ContactRow,
+  type DonationRow,
+  type DonationStatus,
+  type InquiryRow,
+  type InquiryType,
+  type SubmissionStatus,
+} from "@/lib/types";
 
 export const MAX_PAGE_SIZE = 200;
 export const DEFAULT_PAGE_SIZE = 25;
@@ -28,21 +32,34 @@ function parseSearchString(value: string | null): string {
   return (value ?? "").trim();
 }
 
-function dateRange(from: Date | null, to: Date | null) {
-  const filter: { gte?: Date; lte?: Date } = {};
-  if (from) filter.gte = from;
+function dateBounds(from: Date | null, to: Date | null) {
+  const startMs = from ? from.getTime() : null;
+  let endMs: number | null = null;
   if (to) {
     const end = new Date(to);
     end.setHours(23, 59, 59, 999);
-    filter.lte = end;
+    endMs = end.getTime();
   }
-  return Object.keys(filter).length > 0 ? filter : undefined;
+  return { startMs, endMs };
+}
+
+function matchesDate(createdAt: Date, startMs: number | null, endMs: number | null): boolean {
+  const ts = createdAt.getTime();
+  if (startMs !== null && ts < startMs) return false;
+  if (endMs !== null && ts > endMs) return false;
+  return true;
+}
+
+function matchesQuery(q: string, fields: (string | null | undefined)[]): boolean {
+  if (!q) return true;
+  const needle = q.toLowerCase();
+  return fields.some((field) => (field ?? "").toLowerCase().includes(needle));
 }
 
 function parseDonationStatus(value: string | null): DonationStatus | null {
   if (!value) return null;
   const upper = value.toUpperCase();
-  return (Object.values(DonationStatus) as string[]).includes(upper)
+  return (DONATION_STATUS_VALUES as readonly string[]).includes(upper)
     ? (upper as DonationStatus)
     : null;
 }
@@ -50,7 +67,7 @@ function parseDonationStatus(value: string | null): DonationStatus | null {
 function parseSubmissionStatus(value: string | null): SubmissionStatus | null {
   if (!value) return null;
   const upper = value.toUpperCase();
-  return (Object.values(SubmissionStatus) as string[]).includes(upper)
+  return (SUBMISSION_STATUS_VALUES as readonly string[]).includes(upper)
     ? (upper as SubmissionStatus)
     : null;
 }
@@ -58,7 +75,7 @@ function parseSubmissionStatus(value: string | null): SubmissionStatus | null {
 function parseInquiryType(value: string | null): InquiryType | null {
   if (!value) return null;
   const upper = value.toUpperCase();
-  return (Object.values(InquiryType) as string[]).includes(upper)
+  return (INQUIRY_TYPE_VALUES as readonly string[]).includes(upper)
     ? (upper as InquiryType)
     : null;
 }
@@ -72,98 +89,104 @@ function readPagination(params: URLSearchParams): Pagination {
   return { page, pageSize, skip: (page - 1) * pageSize, take: pageSize };
 }
 
+export type DonationFilterSpec = {
+  startMs: number | null;
+  endMs: number | null;
+  status: DonationStatus | null;
+  causeCode: string | null;
+  q: string;
+};
+
+export type ContactFilterSpec = {
+  startMs: number | null;
+  endMs: number | null;
+  status: SubmissionStatus | null;
+  q: string;
+};
+
+export type InquiryFilterSpec = {
+  startMs: number | null;
+  endMs: number | null;
+  status: SubmissionStatus | null;
+  type: InquiryType | null;
+  q: string;
+};
+
 export function parseDonationFilters(params: URLSearchParams) {
   const from = parseDate(params.get("from"));
   const to = parseDate(params.get("to"));
-  const status = parseDonationStatus(params.get("status"));
-  const causeCode = parseSearchString(params.get("causeCode")) || null;
-  const q = parseSearchString(params.get("q"));
+  const { startMs, endMs } = dateBounds(from, to);
+  const filter: DonationFilterSpec = {
+    startMs,
+    endMs,
+    status: parseDonationStatus(params.get("status")),
+    causeCode: parseSearchString(params.get("causeCode")) || null,
+    q: parseSearchString(params.get("q")),
+  };
+  return { filter, pagination: readPagination(params) };
+}
 
-  const AND: Prisma.DonationIntentWhereInput[] = [];
-  const created = dateRange(from, to);
-  if (created) AND.push({ createdAt: created });
-  if (status) AND.push({ status });
-  if (causeCode) AND.push({ campaign: { causeCode } });
-  if (q) {
-    AND.push({
-      OR: [
-        { donorName: { contains: q, mode: "insensitive" } },
-        { email: { contains: q, mode: "insensitive" } },
-        { phone: { contains: q } },
-      ],
-    });
-  }
-
-  const where: Prisma.DonationIntentWhereInput = AND.length > 0 ? { AND } : {};
-  const pagination = readPagination(params);
-
-  return { where, pagination };
+export function filterDonations(rows: DonationRow[], filter: DonationFilterSpec): DonationRow[] {
+  return rows.filter((r) => {
+    if (!matchesDate(r.createdAt, filter.startMs, filter.endMs)) return false;
+    if (filter.status && r.status !== filter.status) return false;
+    if (filter.causeCode && r.campaign?.causeCode !== filter.causeCode) return false;
+    if (!matchesQuery(filter.q, [r.donorName, r.email, r.phone])) return false;
+    return true;
+  });
 }
 
 export function parseContactFilters(params: URLSearchParams) {
   const from = parseDate(params.get("from"));
   const to = parseDate(params.get("to"));
-  const status = parseSubmissionStatus(params.get("status"));
-  const q = parseSearchString(params.get("q"));
+  const { startMs, endMs } = dateBounds(from, to);
+  const filter: ContactFilterSpec = {
+    startMs,
+    endMs,
+    status: parseSubmissionStatus(params.get("status")),
+    q: parseSearchString(params.get("q")),
+  };
+  return { filter, pagination: readPagination(params) };
+}
 
-  const AND: Prisma.ContactSubmissionWhereInput[] = [];
-  const created = dateRange(from, to);
-  if (created) AND.push({ createdAt: created });
-  if (status) AND.push({ status });
-  if (q) {
-    AND.push({
-      OR: [
-        { name: { contains: q, mode: "insensitive" } },
-        { email: { contains: q, mode: "insensitive" } },
-        { phone: { contains: q } },
-      ],
-    });
-  }
-
-  const where: Prisma.ContactSubmissionWhereInput = AND.length > 0 ? { AND } : {};
-  const pagination = readPagination(params);
-
-  return { where, pagination };
+export function filterContacts(rows: ContactRow[], filter: ContactFilterSpec): ContactRow[] {
+  return rows.filter((r) => {
+    if (!matchesDate(r.createdAt, filter.startMs, filter.endMs)) return false;
+    if (filter.status && r.status !== filter.status) return false;
+    if (!matchesQuery(filter.q, [r.name, r.email, r.phone])) return false;
+    return true;
+  });
 }
 
 export function parseInquiryFilters(params: URLSearchParams) {
   const from = parseDate(params.get("from"));
   const to = parseDate(params.get("to"));
-  const status = parseSubmissionStatus(params.get("status"));
-  const type = parseInquiryType(params.get("type"));
-  const q = parseSearchString(params.get("q"));
-
-  const AND: Prisma.EngagementInquiryWhereInput[] = [];
-  const created = dateRange(from, to);
-  if (created) AND.push({ createdAt: created });
-  if (status) AND.push({ status });
-  if (type) AND.push({ type });
-  if (q) {
-    AND.push({
-      OR: [
-        { name: { contains: q, mode: "insensitive" } },
-        { email: { contains: q, mode: "insensitive" } },
-        { phone: { contains: q } },
-      ],
-    });
-  }
-
-  const where: Prisma.EngagementInquiryWhereInput = AND.length > 0 ? { AND } : {};
-  const pagination = readPagination(params);
-
-  return { where, pagination };
+  const { startMs, endMs } = dateBounds(from, to);
+  const filter: InquiryFilterSpec = {
+    startMs,
+    endMs,
+    status: parseSubmissionStatus(params.get("status")),
+    type: parseInquiryType(params.get("type")),
+    q: parseSearchString(params.get("q")),
+  };
+  return { filter, pagination: readPagination(params) };
 }
 
-export const DONATION_STATUSES = Object.values(DonationStatus);
-export const SUBMISSION_STATUSES = Object.values(SubmissionStatus);
-export const INQUIRY_TYPES = Object.values(InquiryType);
+export function filterInquiries(rows: InquiryRow[], filter: InquiryFilterSpec): InquiryRow[] {
+  return rows.filter((r) => {
+    if (!matchesDate(r.createdAt, filter.startMs, filter.endMs)) return false;
+    if (filter.status && r.status !== filter.status) return false;
+    if (filter.type && r.type !== filter.type) return false;
+    if (!matchesQuery(filter.q, [r.name, r.email, r.phone])) return false;
+    return true;
+  });
+}
 
-export type DonationRow = Prisma.DonationIntentGetPayload<{
-  include: { campaign: { select: { title: true; causeCode: true; slug: true } } };
-}>;
+export const DONATION_STATUSES = [...DONATION_STATUS_VALUES];
+export const SUBMISSION_STATUSES = [...SUBMISSION_STATUS_VALUES];
+export const INQUIRY_TYPES = [...INQUIRY_TYPE_VALUES];
 
-export type ContactRow = Prisma.ContactSubmissionGetPayload<Record<string, never>>;
-export type InquiryRow = Prisma.EngagementInquiryGetPayload<Record<string, never>>;
+export type { ContactRow, DonationRow, InquiryRow };
 
 export const DONATION_COLUMNS: ExportColumn<DonationRow>[] = [
   { header: "Created", key: "createdAt", width: 20, numFmt: "yyyy-mm-dd hh:mm", value: (r) => r.createdAt },

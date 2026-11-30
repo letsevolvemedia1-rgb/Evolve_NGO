@@ -1,6 +1,7 @@
 import "server-only";
 
-import { InquiryType } from "@prisma/client";
+import { isGoogleSheetsConfigured } from "@/lib/google-sheets";
+import { INQUIRY_TYPE_VALUES, type InquiryType } from "@/lib/types";
 
 type ValidationResult<T> =
   | { ok: true; data: T }
@@ -80,22 +81,15 @@ function parseDate(value: unknown) {
 
 function parseInquiryType(value: unknown): InquiryType | null {
   const raw = readString(value).toUpperCase();
-  if (
-    raw === InquiryType.VOLUNTEER ||
-    raw === InquiryType.INTERNSHIP ||
-    raw === InquiryType.CORPORATE ||
-    raw === InquiryType.DONATION ||
-    raw === InquiryType.OTHER
-  ) {
-    return raw;
+  if ((INQUIRY_TYPE_VALUES as readonly string[]).includes(raw)) {
+    return raw as InquiryType;
   }
 
   return null;
 }
 
 export function isDatabaseConfigured() {
-  const url = process.env.DATABASE_URL;
-  return Boolean(url && !url.includes("[YOUR-PASSWORD]"));
+  return isGoogleSheetsConfigured();
 }
 
 export function readCaptchaToken(payload: unknown) {

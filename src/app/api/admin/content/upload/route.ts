@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     const url = `/uploads/${fileName}`;
 
     if (contentKey) {
-      writeContent(contentKey, url);
+      await writeContent(contentKey, url);
     }
 
     revalidatePath("/", "layout");
