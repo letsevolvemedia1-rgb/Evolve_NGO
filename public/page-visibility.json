@@ -35,10 +35,6 @@
     "label": "Activities — Value Education Program",
     "enabled": true
   },
-  "activities/women-empowerment": {
-    "label": "Activities — Women Empowerment",
-    "enabled": true
-  },
   "activities/youth-welfare-centers": {
     "label": "Activities — Youth Welfare Centers",
     "enabled": true

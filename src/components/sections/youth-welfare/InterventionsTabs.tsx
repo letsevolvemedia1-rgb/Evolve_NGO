@@ -113,30 +113,28 @@ export function InterventionsTabs({
                     {title}
                 </h2>
 
-                <div className="border-4 border-[#0077C0] overflow-hidden">
+                <div className="border-4 border-[#0077C0] rounded-lg overflow-hidden">
                     <div className="bg-[#0077C0] px-1 pt-1.5 md:pt-2">
-                        <div className="w-full overflow-x-auto scrollbar-hide">
-                            <div className={`flex ${fullWidth ? "w-full" : "min-w-max"} gap-[2px]`}>
+                        <div className="w-full overflow-x-auto" role="tablist" aria-label={title}>
+                            <div className="flex min-w-max gap-1">
                                 {items.map((item, index) => (
                                     <button
                                         key={item.id}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={activeTab === index}
                                         onClick={() => setActiveTab(index)}
                                         className={`
-                                            flex-1 px-1.5 py-2 md:py-2.5
-                                            ${fullWidth
-                                                ? "text-[6px] md:text-[7px] lg:text-[8px]"
-                                                : "text-[7px] md:text-[8px] lg:text-[9px] min-w-[110px] md:min-w-[120px] px-2"
-                                            }
-                                            font-bold uppercase text-center
-                                            leading-tight tracking-wider
-                                            transition-all duration-200 ease-in-out
-                                            cursor-pointer
+                                            flex-1 min-w-[130px] sm:min-w-[155px] px-3 py-2.5
+                                            text-[11px] sm:text-xs font-bold uppercase text-center
+                                            leading-snug tracking-wide
+                                            transition-all duration-200 ease-in-out cursor-pointer
                                             ${activeTab === index
                                                 ? "bg-[#fdf6e3] text-[#005089] border-b-0 relative z-10"
                                                 : "bg-white text-[#005089] hover:bg-gray-50"
                                             }
                                         `}
-                                        style={activeTab === index ? { marginBottom: '-1px' } : {}}
+                                        style={activeTab === index ? { marginBottom: "-1px" } : {}}
                                     >
                                         {item.label}
                                     </button>

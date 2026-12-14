@@ -28,8 +28,19 @@ const leagueGothic = League_Gothic({
 });
 
 export const metadata: Metadata = {
-  title: "Evolve Sangh Foundation",
-  description: "Living, Loving, Learning - Evolve Sangh Foundation",
+  title: {
+    default: "Evolve Sangh Foundation | Living, Loving, Learning",
+    template: "%s | Evolve Sangh Foundation",
+  },
+  description:
+    "Evolve Sangh Foundation is a Section 8 nonprofit uplifting underprivileged youth across India through free meals, youth welfare centers, access to education, value education, and community outreach.",
+  openGraph: {
+    type: "website",
+    siteName: "Evolve Sangh Foundation",
+    title: "Evolve Sangh Foundation | Living, Loving, Learning",
+    description:
+      "Empowering underprivileged youth and communities across India through holistic education, nutrition, wellness, and youth welfare.",
+  },
   icons: {
     icon: "/nav/EVOLVE_final_LOGO%201.png",
     shortcut: "/nav/EVOLVE_final_LOGO%201.png",
