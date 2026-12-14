@@ -83,7 +83,7 @@ const educationFocus = [
 
 const HERO_IMAGES = [
     "/AccessToEducation/Slider.svg",
-    "/AccessToEducation/Slider2.webp",
+    "/AccessToEducation/Slider2.png",
     "/AccessToEducation/Slider3.webp"
 ];
 

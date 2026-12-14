@@ -35,7 +35,7 @@ const activitiesDropdown = {
       label: "Mental Wellness Program",
       href: "/activities/mental-wellness-program",
     },
-    { label: "Women Empowerment", href: "/activities/women-empowerment" },
+    // { label: "Women Empowerment", href: "/activities/women-empowerment" },
   ],
 };
 
@@ -49,26 +49,21 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="w-full flex flex-col font-sans">
-      <div className="w-full flex justify-end px-4 md:px-12 py-2">
+    <>
+      <div className="w-full flex justify-end px-4 md:px-12 py-2 sticky top-0 z-50 pointer-events-none">
         <Link
           href="/support-a-cause"
-          className="flex items-center justify-center gap-2 font-bold text-white uppercase tracking-wide rounded-none"
-          style={{
-            background: "#FFA500",
-            width: "279px",
-            height: "58px",
-            fontSize: "18px",
-          }}
+          className="pointer-events-auto flex items-center justify-center gap-2 font-bold text-white uppercase tracking-wide rounded-none bg-[#FFA500] hover:bg-[#e59400] transition-colors shadow-md w-[200px] h-[44px] text-sm md:w-[279px] md:h-[58px] md:text-[18px]"
         >
-          <svg className="w-6 h-6 fill-white" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 md:w-6 md:h-6 fill-white shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
           </svg>
           SUPPORT A CAUSE
         </Link>
       </div>
 
-      <div className="w-full bg-white border-b border-gray-100 sticky top-0 z-50">
+      <header className="w-full flex flex-col font-sans bg-white border-b border-gray-100 relative z-40">
+        <div className="w-full">
         <div className="container mx-auto px-4 md:px-12 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center group">
             <Image
@@ -338,7 +333,8 @@ export function Header() {
             </Link>
           </div>
         )}
-      </div>
-    </header>
+        </div>
+      </header>
+    </>
   );
 }

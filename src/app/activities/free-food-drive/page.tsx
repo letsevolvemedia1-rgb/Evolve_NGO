@@ -235,9 +235,9 @@ export default function FreeFoodDrivePage() {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 lg:gap-8 max-w-5xl mx-auto">
                         {[
                             "/new/Freefood/glimes.png",
-                            "", 
-                            "",
+                            "/new/Freefood/glimes1.png", 
                             "/new/Freefood/glimes2.png",
+                            "/new/Freefood/glimes3.png",
                             "/new/Freefood/glimes5.png",
                             "/new/Freefood/glimes6.png",
                             "/new/Freefood/glimes7.png",

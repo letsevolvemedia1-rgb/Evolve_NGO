@@ -217,10 +217,10 @@ export default function EnvironmentCarePage() {
                     </h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
                         {[
-                            "/new/Environment/glimse.png",
-                            "/new/Environment/glimse2.png",
+                            "/new/Environment/glimse.jpeg",
+                            "/new/Environment/glimse2.jpeg",
                             "/new/Environment/glimse3.png",
-                            "/new/Environment/glimse4.png",
+                            "/new/Environment/glimse4.jpeg",
                         ].map((src, i) => (
                             <div key={i} className="aspect-square bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center shadow-sm">
                                 <img src={src} alt={`Environment Care Glimpse ${i + 1}`} className="w-full h-full object-cover"  loading="lazy"/>
