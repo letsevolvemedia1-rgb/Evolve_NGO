@@ -469,59 +469,70 @@ function SupportACauseContent() {
   return (
     <main className="w-full bg-white font-sans text-slate-800">
       {/* Hero Banner */}
-      <section className="relative w-full h-[340px] sm:h-[420px] md:h-[500px] bg-[#003056] overflow-hidden">
-        {campaigns.map((camp, idx) => (
-          <div
-            key={camp.id}
-            className={cn(
-              "absolute inset-0 transition-opacity duration-1000 ease-in-out",
-              idx === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none",
-            )}
-            aria-hidden={idx !== activeIndex}
-          >
-            <Image
-              src={camp.heroImage}
-              alt={camp.title}
-              fill
-              priority={idx === 0}
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-        ))}
+      <section className="relative w-full bg-[#003056] overflow-hidden">
+        <div className="relative w-full aspect-[1440/677] lg:max-h-[760px] overflow-hidden">
+          {campaigns.map((camp, idx) => (
+            <div
+              key={camp.id}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+                idx === activeIndex ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none",
+              )}
+              aria-hidden={idx !== activeIndex}
+            >
+              <Image
+                src={camp.heroImage}
+                alt={camp.title}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className="object-cover object-top"
+              />
+            </div>
+          ))}
 
-        <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#001d36]/95 via-[#001d36]/55 to-transparent" />
-        <div className="relative z-30 h-full container mx-auto px-6 md:px-14 flex items-end pb-12 md:pb-14">
-          <div className="max-w-3xl space-y-2.5 text-white">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#FFE0A3] text-xs font-bold uppercase tracking-widest">
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              Section 80G Tax-Exempt Contributions
-            </span>
-            <h1 className="font-league-gothic text-4xl sm:text-6xl md:text-7xl uppercase tracking-wide leading-[0.95]">
-              Support a Cause
-            </h1>
-            <p className="text-slate-100 text-sm sm:text-base md:text-lg max-w-xl">
-              {currentCampaign.title} — help provide meals, educational kits, and holistic student care.
-            </p>
+          <div
+            className="hidden sm:block absolute inset-0 z-20 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(to top, rgba(0, 20, 40, 0.88) 0%, rgba(0, 20, 40, 0.4) 36%, rgba(0, 20, 40, 0) 68%)",
+            }}
+          />
+
+          <div className="absolute bottom-2 sm:bottom-4 right-4 sm:right-6 md:right-14 flex items-center gap-2 z-30">
+            {campaigns.map((camp, idx) => (
+              <button
+                key={camp.id}
+                type="button"
+                onClick={() => {
+                  setActiveIndex(idx);
+                  handleInteraction();
+                }}
+                className={cn(
+                  "h-2 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer",
+                  idx === activeIndex ? "bg-[#FFA500] w-6 sm:w-8" : "bg-white/60 hover:bg-white w-2 sm:w-2.5",
+                )}
+                aria-label={`Select campaign ${camp.title}`}
+              />
+            ))}
           </div>
         </div>
 
-        <div className="absolute bottom-4 right-6 md:right-14 flex items-center gap-2 z-30">
-          {campaigns.map((camp, idx) => (
-            <button
-              key={camp.id}
-              type="button"
-              onClick={() => {
-                setActiveIndex(idx);
-                handleInteraction();
-              }}
-              className={cn(
-                "h-2.5 rounded-full transition-all duration-300 cursor-pointer",
-                idx === activeIndex ? "bg-[#FFA500] w-8" : "bg-white/60 hover:bg-white w-2.5",
-              )}
-              aria-label={`Select campaign ${camp.title}`}
-            />
-          ))}
+        <div className="relative z-30 bg-gradient-to-b from-[#002847] to-[#003056] sm:bg-none sm:absolute sm:inset-0 sm:pointer-events-none">
+          <div className="container mx-auto px-5 py-4 sm:py-0 sm:h-full sm:px-6 md:px-14 flex items-end sm:pb-10 md:pb-12">
+            <div className="sm:pointer-events-auto max-w-3xl space-y-1.5 sm:space-y-2.5 text-white">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 sm:bg-black/35 sm:backdrop-blur-xs border border-white/25 text-[#FFE0A3] text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                Section 80G Tax-Exempt Contributions
+              </span>
+              <h1 className="font-league-gothic text-3xl sm:text-5xl md:text-6xl uppercase tracking-wide leading-[0.95] drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+                Support a Cause
+              </h1>
+              <p className="text-slate-100 text-xs sm:text-sm md:text-base max-w-xl drop-shadow-[0_1px_6px_rgba(0,0,0,0.75)]">
+                {currentCampaign.title} — help provide meals, educational kits, and holistic student care.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 

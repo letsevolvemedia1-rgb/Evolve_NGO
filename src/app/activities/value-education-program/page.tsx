@@ -85,18 +85,20 @@ const testimonials = [
 export default function ValueEducationProgramPage() {
   return (
     <main className="bg-white">
-      <section className="relative w-full h-[360px] md:h-[480px] lg:h-[580px] overflow-hidden bg-[#003056]">
-        <Image
-          src="/ValueEducation/bannerImg.png"
-          alt="Value Education Program — Students at Evolve"
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#001d36]/80 via-transparent to-transparent" />
-        <div className="absolute bottom-4 md:bottom-8 left-4 md:left-10 bg-white/95 backdrop-blur-sm rounded-lg shadow-lg px-6 py-4 md:px-9 md:py-6 max-w-lg">
-          <p className="uppercase font-heading font-bold tracking-widest text-sm sm:text-xl md:text-2xl text-[#0067A5]">
+      <section className="relative w-full overflow-hidden bg-[#003056]">
+        <div className="relative w-full aspect-[1440/677] lg:max-h-[760px] overflow-hidden">
+          <Image
+            src="/ValueEducation/bannerImg.png"
+            alt="Value Education Program — Students at Evolve"
+            fill
+            className="object-cover object-top"
+            priority
+            sizes="100vw"
+          />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#001d36]/80 via-transparent to-transparent" />
+        </div>
+        <div className="relative z-10 sm:absolute sm:bottom-6 md:bottom-8 sm:left-6 md:left-10 bg-white sm:bg-white/95 sm:backdrop-blur-sm sm:rounded-lg shadow-md sm:shadow-lg px-5 py-4 sm:px-6 md:px-9 md:py-6 sm:max-w-lg border-b border-slate-200 sm:border-0">
+          <p className="uppercase font-heading font-bold tracking-widest text-xs sm:text-xl md:text-2xl text-[#0067A5]">
             Let&apos;s Build a
           </p>
           <h1 className="font-heading font-bold uppercase text-2xl sm:text-4xl md:text-5xl text-[#004476] leading-tight">
@@ -188,7 +190,7 @@ export default function ValueEducationProgramPage() {
                   src="/ValueEducation/ImgInnexttopara.png"
                   alt="Value Education classroom session"
                   fill
-                  className="object-cover"
+                  className="object-cover object-top"
                   sizes="(max-width: 1024px) 100vw, 360px"
                 />
               </div>
