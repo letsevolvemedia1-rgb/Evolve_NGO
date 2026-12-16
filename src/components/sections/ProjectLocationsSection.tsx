@@ -1,27 +1,40 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { MapPin } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const locations = [
-  "NOIDA",
-  "KANPUR (AWADHPURI)",
-  "KANPUR (KALYANPUR)",
-  "KANPUR (GURUDEV CHAURARA)",
-  "BANGALORE",
-  "SULTANPUR",
-  "LUCKNOW",
-  "KANNAUJ",
-  "MAINPURI",
+  { label: "NOIDA", query: "Noida, Uttar Pradesh, India" },
+  { label: "KANPUR (AWADHPURI)", query: "Awadhpuri, Kanpur, Uttar Pradesh, India" },
+  { label: "KANPUR (KALYANPUR)", query: "Kalyanpur, Kanpur, Uttar Pradesh, India" },
+  { label: "KANPUR (GURUDEV CHAURAHA)", query: "Gurudev Chauraha, Kanpur, Uttar Pradesh, India" },
+  { label: "BANGALORE", query: "Bengaluru, Karnataka, India" },
+  { label: "SULTANPUR", query: "Sultanpur, Uttar Pradesh, India" },
+  { label: "LUCKNOW", query: "Lucknow, Uttar Pradesh, India" },
+  { label: "KANNAUJ", query: "Kannauj, Uttar Pradesh, India" },
+  { label: "MAINPURI", query: "Mainpuri, Uttar Pradesh, India" },
 ];
 
 export function ProjectLocationsSection() {
-  return (
-    <section className="py-12 md:py-24 bg-white">
-      <div className="w-full px-6 md:px-12 lg:px-20">
-        <h2 className="section-title mb-10 md:mb-16">OUR PROJECT LOCATIONS</h2>
+  const [selectedIndex, setSelectedIndex] = useState(2); // Default: Kalyanpur, Kanpur HQ
+  const active = locations[selectedIndex];
+  const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(active.query)}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 items-start max-w-6xl mx-auto">
-          <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden shadow-lg">
+  return (
+    <section id="project-locations" className="py-14 md:py-20 bg-white scroll-mt-16">
+      <div className="container mx-auto px-6 md:px-14 max-w-6xl">
+        <h2 className="section-title mb-4">Our Project Locations</h2>
+        <p className="text-center text-slate-600 text-sm md:text-base max-w-2xl mx-auto mb-10 md:mb-14">
+          Select any active center below to view its city location on the map.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 items-start">
+          <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md border border-slate-200 bg-slate-100">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3571.123456!2d80.3319!3d26.4499!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399c379b5555555%3A0x1234567890!2sKanpur%2C+Uttar+Pradesh!5e0!3m2!1sen!2sin!4v1234567890"
+              key={active.query}
+              src={mapUrl}
+              title={`Map showing ${active.label} project location`}
               width="100%"
               height="100%"
               style={{ border: 0 }}
@@ -33,29 +46,41 @@ export function ProjectLocationsSection() {
           </div>
 
           <div>
-            <h3
-              className="font-bold text-[#0067A5] text-lg md:text-xl mb-6 uppercase tracking-wide"
-              style={{ fontFamily: "'Open Sans', sans-serif" }}
-            >
-              Centres In Primary Locations
+            <h3 className="font-bold text-[#0067A5] text-lg md:text-xl mb-5 uppercase tracking-wide">
+              Centres in Primary Locations
             </h3>
-            <ol
-              className="space-y-2 pl-1"
-              style={{
-                fontFamily: "'Open Sans', sans-serif",
-                fontWeight: 600,
-                fontSize: "16px",
-                lineHeight: "180%",
-              }}
-            >
-              {locations.map((loc, i) => (
-                <li key={i} className="text-gray-800 flex items-baseline gap-2">
-                  <span className="text-[#0067A5] font-bold min-w-[24px]">
-                    {i + 1}.
-                  </span>
-                  <span>{loc}</span>
-                </li>
-              ))}
+            <ol className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2">
+              {locations.map((loc, idx) => {
+                const isActive = idx === selectedIndex;
+                return (
+                  <li key={loc.label}>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedIndex(idx)}
+                      className={cn(
+                        "w-full text-left px-3.5 py-2.5 rounded-lg border transition-colors flex items-center gap-3 text-sm md:text-base font-semibold cursor-pointer",
+                        isActive
+                          ? "bg-[#0067A5] text-white border-[#0067A5] shadow-xs"
+                          : "bg-slate-50 text-slate-800 border-slate-200 hover:border-[#0067A5] hover:bg-[#C8E8FF]/30",
+                      )}
+                    >
+                      <span
+                        className={cn(
+                          "w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0",
+                          isActive ? "bg-[#FFA500] text-slate-950" : "bg-[#C8E8FF]/70 text-[#003056]",
+                        )}
+                      >
+                        {idx + 1}
+                      </span>
+                      <span className="flex-1">{loc.label}</span>
+                      <MapPin
+                        className={cn("w-4 h-4 shrink-0", isActive ? "text-[#FFA500]" : "text-slate-400")}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </li>
+                );
+              })}
             </ol>
           </div>
         </div>
