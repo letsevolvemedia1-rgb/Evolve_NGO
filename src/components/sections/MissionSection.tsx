@@ -12,17 +12,17 @@ export function MissionSection({ body }: { body?: string }) {
     <section className="py-14 md:py-20 bg-white">
       <div className="container mx-auto px-6 md:px-14 max-w-6xl">
         <div className="flex flex-col md:flex-row items-center gap-10 md:gap-12">
-          <div className="w-full md:w-1/3 flex justify-center flex-shrink-0">
+          <div className="w-full md:w-1/4 flex justify-center flex-shrink-0">
             <Image
-              src="/nav/evolve-full-logo.png"
-              alt="Evolve Sangh Foundation — Living, Loving, Learning"
-              width={762}
-              height={235}
-              className="w-56 sm:w-64 md:w-full max-w-[290px] h-auto object-contain"
+              src="/nav/EVOLVE_final_LOGO 1.png"
+              alt="Evolve Sangh Foundation"
+              width={224}
+              height={224}
+              className="w-44 h-44 sm:w-48 sm:h-48 md:w-56 md:h-56 object-contain"
             />
           </div>
 
-          <div className="w-full md:w-2/3 space-y-5">
+          <div className="w-full md:w-3/4 space-y-5">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0067A5]">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C8E8FF]/60">
                 <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />

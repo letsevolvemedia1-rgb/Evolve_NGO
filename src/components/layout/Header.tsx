@@ -231,12 +231,9 @@ export function Header() {
 
               <Link
                 href="/heritage-walk"
-                className="text-sm font-bold text-[#0067A5] hover:text-[#003056] uppercase tracking-wide transition-colors flex items-center gap-1.5"
+                className="text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide transition-colors"
               >
                 Heritage Walk
-                <span className="bg-[#FFA500] text-slate-950 text-[10px] px-1.5 py-0.5 rounded font-black tracking-normal">
-                  NEW
-                </span>
               </Link>
 
               <Link
@@ -336,13 +333,10 @@ export function Header() {
 
               <Link
                 href="/heritage-walk"
-                className="text-base font-bold text-[#0067A5] flex items-center justify-between"
+                className="text-base font-bold text-slate-800 hover:text-[#0067A5]"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                <span>THE HERITAGE WALK</span>
-                <span className="bg-[#FFA500] text-slate-950 text-[10px] px-2 py-0.5 rounded font-black">
-                  NEW
-                </span>
+                THE HERITAGE WALK
               </Link>
 
               <Link

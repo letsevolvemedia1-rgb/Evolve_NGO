@@ -62,7 +62,7 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/heritage-walk" className="hover:underline transition-colors font-semibold text-[#FFE0A3]">
+                  <Link href="/heritage-walk" className="hover:underline transition-colors">
                     The Heritage Walk 2026
                   </Link>
                 </li>
