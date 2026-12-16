@@ -65,27 +65,31 @@ const glimpseImages = [
 export default function ClothDistributionPage() {
   return (
     <main className="w-full bg-white font-sans text-slate-800">
-      <section className="relative w-full h-[340px] sm:h-[420px] md:h-[520px] bg-[#003056] overflow-hidden">
-        <Image
-          src="/ClothDistribution/hero-banner.jpg"
-          alt="Cloth Distribution — Evolve Sangh Foundation"
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#001d36]/95 via-[#001d36]/45 to-transparent" />
-        <div className="relative z-10 h-full container mx-auto px-6 md:px-14 flex items-end pb-12">
-          <div className="max-w-2xl text-white space-y-2">
-            <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#FFE0A3] text-xs font-bold uppercase tracking-widest">
-              Living · Dignity &amp; Warmth
-            </span>
-            <h1 className="font-league-gothic text-4xl sm:text-6xl md:text-7xl uppercase tracking-wide leading-[0.95]">
-              Cloth Distribution
-            </h1>
-            <p className="text-slate-100 text-sm sm:text-base max-w-xl">
-              Channeling seasonal clothing, blankets, books, and essentials to underserved communities.
-            </p>
+      <section className="relative w-full bg-[#003056] overflow-hidden">
+        <div className="relative w-full aspect-[1714/1005] sm:aspect-auto sm:h-[420px] md:h-[520px] overflow-hidden">
+          <Image
+            src="/ClothDistribution/hero-banner.jpg"
+            alt="Cloth Distribution — Evolve Sangh Foundation"
+            fill
+            className="object-cover object-[center_20%]"
+            priority
+            sizes="100vw"
+          />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#001d36]/95 via-[#001d36]/45 to-transparent" />
+        </div>
+        <div className="relative z-10 bg-gradient-to-b from-[#002847] to-[#003056] sm:bg-none sm:absolute sm:inset-0 sm:pointer-events-none">
+          <div className="container mx-auto px-5 py-4 sm:py-0 sm:h-full sm:px-6 md:px-14 flex items-end sm:pb-12">
+            <div className="max-w-2xl text-white space-y-1.5 sm:space-y-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[#FFE0A3] text-[10px] sm:text-xs font-bold uppercase tracking-widest">
+                Living · Dignity &amp; Warmth
+              </span>
+              <h1 className="font-league-gothic text-3xl sm:text-5xl md:text-6xl uppercase tracking-wide leading-[0.95]">
+                Cloth Distribution
+              </h1>
+              <p className="text-slate-100 text-xs sm:text-sm md:text-base max-w-xl">
+                Channeling seasonal clothing, blankets, books, and essentials to underserved communities.
+              </p>
+            </div>
           </div>
         </div>
       </section>

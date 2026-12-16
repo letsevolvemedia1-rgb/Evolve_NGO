@@ -139,22 +139,22 @@ function JoinUsContent() {
   return (
     <main className="w-full bg-white font-sans text-slate-800">
       {/* Hero */}
-      <section className="relative w-full h-[300px] md:h-[380px] overflow-hidden bg-[#003056]">
+      <section className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-[320px] md:h-[380px] overflow-hidden bg-[#003056]">
         <Image
           src="/Homepage/hero-bg-2.jpg"
           alt="Join Our Mission"
           fill
-          className="object-cover object-center"
+          className="object-cover object-[center_25%]"
           priority
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#001d36]/85 via-[#001d36]/40 to-transparent" />
-        <div className="relative z-10 h-full container mx-auto px-6 md:px-14 flex items-center">
-          <div className="bg-[#0067A5]/90 backdrop-blur-sm border border-white/20 rounded-xl px-6 py-5 max-w-md shadow-lg">
-            <p className="text-xs sm:text-sm text-[#FFE0A3] uppercase tracking-widest font-bold">
+        <div className="relative z-10 h-full container mx-auto px-5 sm:px-6 md:px-14 flex items-center">
+          <div className="bg-[#0067A5]/90 backdrop-blur-sm border border-white/20 rounded-xl px-5 py-4 sm:px-6 sm:py-5 max-w-md shadow-lg">
+            <p className="text-[11px] sm:text-sm text-[#FFE0A3] uppercase tracking-widest font-bold">
               Be The Change
             </p>
-            <h1 className="font-league-gothic text-4xl md:text-5xl text-white uppercase tracking-wide leading-none mt-1">
+            <h1 className="font-league-gothic text-3xl sm:text-4xl md:text-5xl text-white uppercase tracking-wide leading-none mt-1">
               Join Our Mission
             </h1>
           </div>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const activitiesDropdown = {
   Living: [
@@ -46,7 +47,19 @@ const getInvolvedDropdown = [
 export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setIsScrolled((prev) => (prev ? y > 16 : y > 56));
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -86,36 +99,63 @@ export function Header() {
   };
 
   return (
-    <header className="w-full flex flex-col font-sans bg-white border-b border-slate-200 shadow-xs sticky top-0 z-50">
-      <div className="w-full flex justify-end px-4 md:px-12 pt-1.5 pb-1">
-        <Link
-          href="/support-a-cause"
-          className="flex items-center justify-center gap-2 font-extrabold text-slate-950 uppercase tracking-wide rounded-none bg-[#FFA500] hover:bg-[#e59400] transition-colors shadow-sm w-[195px] h-[38px] text-xs sm:text-sm md:w-[265px] md:h-[46px] md:text-base"
+    <div className="w-full h-[108px] sm:h-[116px] md:h-[134px] shrink-0">
+      <header
+        className={cn(
+          "fixed top-0 left-0 right-0 z-50 w-full flex flex-col font-sans border-b transition-all duration-300",
+          isScrolled
+            ? "bg-white/95 backdrop-blur-md border-slate-200/90 shadow-md"
+            : "bg-white border-slate-200 shadow-xs",
+        )}
+      >
+        <div
+          className={cn(
+            "w-full flex items-center justify-end px-4 md:px-12 overflow-hidden transition-all duration-300",
+            isScrolled ? "h-0 opacity-0 pointer-events-none" : "h-[44px] md:h-[52px] opacity-100",
+          )}
+          aria-hidden={isScrolled}
         >
-          <svg className="w-4 h-4 md:w-5 md:h-5 fill-slate-950 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-          </svg>
-          SUPPORT A CAUSE
-        </Link>
-      </div>
-
-      <div className="w-full">
-        <div className="container mx-auto px-4 md:px-12 py-2 md:py-2.5 flex items-center justify-between">
-          <Link href="/" className="flex items-center group shrink-0">
-            <Image
-              src="/nav/evolve-full-logo.png"
-              alt="Evolve Sangh Foundation — Living, Loving, Learning"
-              width={762}
-              height={235}
-              className="h-12 sm:h-14 md:h-16 w-auto object-contain"
-              priority
-            />
+          <Link
+            href="/support-a-cause"
+            tabIndex={isScrolled ? -1 : 0}
+            className="flex items-center justify-center gap-2 font-extrabold text-slate-950 uppercase tracking-wide rounded-none bg-[#FFA500] hover:bg-[#e59400] transition-colors shadow-sm w-[195px] h-[36px] text-xs sm:text-sm md:w-[265px] md:h-[44px] md:text-base"
+          >
+            <svg className="w-4 h-4 md:w-5 md:h-5 fill-slate-950 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            SUPPORT A CAUSE
           </Link>
+        </div>
 
-            <nav ref={navRef} aria-label="Main navigation" className="hidden md:flex items-center gap-8">
+        <div className="w-full">
+          <div
+            className={cn(
+              "container mx-auto px-4 md:px-8 lg:px-12 flex items-center justify-between gap-4 transition-all duration-300",
+              isScrolled ? "h-[54px] sm:h-[58px] md:h-[62px]" : "h-[64px] sm:h-[72px] md:h-[82px]",
+            )}
+          >
+            <Link href="/" className="flex items-center group shrink-0">
+              <Image
+                src="/nav/evolve-full-logo.png"
+                alt="Evolve Sangh Foundation — Living, Loving, Learning"
+                width={762}
+                height={235}
+                className={cn(
+                  "w-auto object-contain transition-all duration-300",
+                  isScrolled ? "h-9 sm:h-10 lg:h-11" : "h-12 sm:h-14 md:h-16",
+                )}
+                priority
+              />
+            </Link>
+
+            <nav
+              ref={navRef}
+              aria-label="Main navigation"
+              className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-8"
+            >
               <Link
                 href="/about-us"
-                className="text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide transition-colors"
+                className="text-xs lg:text-[13px] xl:text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide whitespace-nowrap transition-colors"
               >
                 About Us
               </Link>
@@ -130,7 +170,7 @@ export function Header() {
                   aria-expanded={openDropdown === "activities"}
                   aria-haspopup="true"
                   onClick={() => toggleDropdown("activities")}
-                  className="text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-xs lg:text-[13px] xl:text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide whitespace-nowrap flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   Our Activities
                   <svg
@@ -188,7 +228,7 @@ export function Header() {
                   aria-expanded={openDropdown === "involved"}
                   aria-haspopup="true"
                   onClick={() => toggleDropdown("involved")}
-                  className="text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide flex items-center gap-1 transition-colors cursor-pointer"
+                  className="text-xs lg:text-[13px] xl:text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide whitespace-nowrap flex items-center gap-1 transition-colors cursor-pointer"
                 >
                   Get Involved
                   <svg
@@ -231,20 +271,43 @@ export function Header() {
 
               <Link
                 href="/heritage-walk"
-                className="text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide transition-colors"
+                className="text-xs lg:text-[13px] xl:text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide whitespace-nowrap transition-colors"
               >
                 Heritage Walk
               </Link>
 
               <Link
                 href="/contact-us"
-                className="text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide transition-colors"
+                className="text-xs lg:text-[13px] xl:text-sm font-bold text-slate-700 hover:text-[#0067A5] uppercase tracking-wide whitespace-nowrap transition-colors"
               >
                 Contact Us
               </Link>
+
+              {isScrolled && (
+                <Link
+                  href="/support-a-cause"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 lg:px-4 py-2 font-extrabold text-slate-950 uppercase tracking-wide rounded-sm bg-[#FFA500] hover:bg-[#e59400] transition-colors shadow-xs text-xs whitespace-nowrap shrink-0"
+                >
+                  <svg className="w-3.5 h-3.5 fill-slate-950 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                  <span>SUPPORT<span className="hidden lg:inline"> A CAUSE</span></span>
+                </Link>
+              )}
             </nav>
 
-            <div className="md:hidden flex items-center">
+            <div className="md:hidden flex items-center gap-2">
+              {isScrolled && (
+                <Link
+                  href="/support-a-cause"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 font-extrabold text-slate-950 uppercase tracking-wide rounded-sm bg-[#FFA500] hover:bg-[#e59400] transition-colors shadow-xs text-[11px] whitespace-nowrap"
+                >
+                  <svg className="w-3 h-3 fill-slate-950 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                  </svg>
+                  Donate
+                </Link>
+              )}
               <Button
                 type="button"
                 variant="ghost"
@@ -271,7 +334,7 @@ export function Header() {
           {isMobileMenuOpen && (
             <div
               id="mobile-navigation-drawer"
-              className="md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-lg py-4 px-6 flex flex-col gap-4 h-[calc(100vh-92px)] overflow-y-auto z-50"
+              className="md:hidden absolute top-full left-0 w-full bg-white border-t border-gray-100 shadow-lg py-4 px-6 flex flex-col gap-4 max-h-[calc(100dvh-54px)] overflow-y-auto z-50"
             >
               <Link
                 href="/"
@@ -356,7 +419,8 @@ export function Header() {
               </Link>
             </div>
           )}
-      </div>
-    </header>
+        </div>
+      </header>
+    </div>
   );
 }
