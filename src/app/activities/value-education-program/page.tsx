@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { StoriesOfChange } from "@/components/sections/youth-welfare/StoriesOfChange";
+import { ProgramCtaBanner } from "@/components/sections/activities/ProgramCtaBanner";
+
+export const metadata: Metadata = {
+  title: "Value Education Program",
+  description:
+    "Building character, focus, emotional balance, and IQ/EQ/SQ holistic development for school students (Classes 6–12).",
+};
 
 const principles = [
   {
@@ -20,7 +28,7 @@ const principles = [
 ];
 
 const whatWeDoPoints = [
-  "Self–discipline & determination",
+  "Self-discipline & determination",
   "Better focus & habit of deep learning",
   "Strong willpower & consistency",
   "Ability to manage time effectively",
@@ -32,7 +40,7 @@ const whatWeDoPoints = [
 ];
 
 const impactPoints = [
-  "More focused and goal–oriented",
+  "More focused and goal-oriented",
   "Emotionally stable and confident",
   "Disciplined and consistent in studies & life",
   "Aware of values, ethics, and responsibilities",
@@ -77,135 +85,69 @@ const testimonials = [
 export default function ValueEducationProgramPage() {
   return (
     <main className="bg-white">
-      {/* ── Hero Banner ─────────────────────────────────────────── */}
-      <section className="relative w-full h-[380px] md:h-[520px] lg:h-[677px] overflow-hidden">
-        <Image
-          src="/ValueEducation/bannerImg.png"
-          alt="Value Education Program — Students at Evolve"
-          fill
-          className="object-cover object-center"
-          priority
-          sizes="100vw"
-        />
-
-        {/* white box with text — bottom-left corner */}
-        <div className="absolute bottom-4 md:bottom-8 lg:bottom-12 left-0 bg-white inline-flex flex-col items-center justify-center px-6 py-4 md:px-[40px] md:py-[20px] lg:px-[50px] lg:py-[25px]">
-          <p
-            className="uppercase text-center tracking-[2px] md:tracking-[3px]"
-            style={{
-              fontFamily: "var(--font-oswald), sans-serif",
-              fontWeight: 700,
-              fontSize: "clamp(22px, 4vw, 45px)",
-              color: "#3db5d8",
-              lineHeight: "1.1",
-              marginBottom: "4px",
-            }}
-          >
+      <section className="relative w-full overflow-hidden bg-[#003056]">
+        <div className="relative w-full aspect-[1440/677] lg:max-h-[760px] overflow-hidden">
+          <Image
+            src="/ValueEducation/bannerImg.png"
+            alt="Value Education Program — Students at Evolve"
+            fill
+            className="object-cover object-top"
+            priority
+            sizes="100vw"
+          />
+          <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#001d36]/80 via-transparent to-transparent" />
+        </div>
+        <div className="relative z-10 sm:absolute sm:bottom-6 md:bottom-8 sm:left-6 md:left-10 bg-white sm:bg-white/95 sm:backdrop-blur-sm sm:rounded-lg shadow-md sm:shadow-lg px-5 py-4 sm:px-6 md:px-9 md:py-6 sm:max-w-lg border-b border-slate-200 sm:border-0">
+          <p className="uppercase font-heading font-bold tracking-widest text-xs sm:text-xl md:text-2xl text-[#0067A5]">
             Let&apos;s Build a
           </p>
-          <p
-            className="uppercase text-center"
-            style={{
-              fontFamily: "var(--font-oswald), sans-serif",
-              fontWeight: 700,
-              fontSize: "clamp(26px, 5vw, 55px)",
-              color: "#004476",
-              lineHeight: "1.1",
-            }}
-          >
-            Value–Driven Generation
-          </p>
+          <h1 className="font-heading font-bold uppercase text-2xl sm:text-4xl md:text-5xl text-[#004476] leading-tight">
+            Value-Driven Generation
+          </h1>
         </div>
       </section>
 
-      {/* ── Value Education Program Title + Description ──────────── */}
-      <section className="py-12 md:py-18 bg-white">
-        <h2 className="section-title mb-8">Value Education Program</h2>
-        <div
-          className="mx-auto px-6 md:px-16 lg:px-0 max-w-[1000px]"
-          style={{
-            fontFamily: "'Open Sans', sans-serif",
-            fontWeight: 400,
-            fontSize: "18px",
-            lineHeight: "1.6",
-            color: "#333",
-            textAlign: "left",
-          }}
-        >
-          <p className="mb-1 text-gray-800">
-            Nurturing Character, Discipline &amp; Purpose in the Next Generation
-          </p>
-          <p className="mb-1">
-            The youth of today are growing up in an era of constant distraction, emotional stress, rapidly changing social influences, and technology-driven lifestyles. While academic knowledge is important, the ability to manage emotions, stay disciplined, make ethical decisions, and maintain focus is equally essential for success in life.
-          </p>
-          <p className="mb-1">
-            Sadly, many young minds are struggling with lack of concentration, procrastination, peer pressure, mobile addiction, stress, and confusion about life goals. To guide them towards a balanced, meaningful, and successful life, Evolve Sangh Foundation runs the Value Education Program, specially designed for students from class 6 to 12.
-          </p>
-          <p className="mb-0">
-            Our aim is to shape students into confident, emotionally strong, self-disciplined, and value-driven individuals who can lead themselves and society with clarity and integrity.
-          </p>
+      <section className="py-12 md:py-16 bg-white">
+        <div className="container mx-auto px-6 md:px-14 max-w-5xl">
+          <h2 className="section-title mb-8">Value Education Program</h2>
+          <div className="space-y-4 text-slate-700 text-base md:text-lg leading-relaxed">
+            <p className="font-semibold text-[#003056]">
+              Nurturing Character, Discipline &amp; Purpose in the Next Generation
+            </p>
+            <p>
+              Youth today grow up amid constant digital distraction, emotional stress, and rapid
+              social change. Alongside academic learning, emotional resilience, ethics, and focus
+              are essential for lifelong success.
+            </p>
+            <p>
+              Evolve Sangh Foundation conducts the Value Education Program specifically for students
+              in classes 6 to 12, shaping self-disciplined, empathetic, and confident future leaders.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* ── Our Core Principle ───────────────────────────────────── */}
-      <section className="pt-8 pb-0 bg-white">
-        <h2 className="section-title mb-6">Our Core Principle</h2>
-        <p
-          className="text-center mb-6 px-4"
-          style={{
-            fontFamily: "'Open Sans', sans-serif",
-            fontWeight: 400,
-            fontSize: "18px",
-            color: "#333",
-          }}
-        >
-          We Focus On Enhancing Three Essential Human Qualities In Every Student:
+      <section className="pt-4 pb-0 bg-white">
+        <h2 className="section-title mb-4">Our Core Principle</h2>
+        <p className="text-center text-slate-600 text-base md:text-lg mb-8 px-4">
+          We focus on enhancing three essential human qualities in every student:
         </p>
 
-        {/* Blue principle bar */}
-        <div className="bg-[#0060a8] py-8 px-4 md:px-10 lg:px-16">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1100px] mx-auto">
+        <div className="bg-[#0060a8] py-10 px-4 md:px-10 lg:px-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {principles.map((p) => (
-              <div 
-                key={p.label} 
-                className="flex flex-col bg-[#fcf8ef] rounded-[8px] p-5 lg:p-6 shadow-sm"
-              >
-                <p
-                  className="uppercase text-center text-black mb-4 tracking-tight"
-                  style={{
-                    fontFamily: "'Open Sans', sans-serif",
-                    fontWeight: 700,
-                    fontSize: "13px",
-                  }}
-                >
+              <div key={p.label} className="flex flex-col bg-[#fcf8ef] rounded-xl p-6 shadow-sm">
+                <p className="uppercase text-center text-slate-900 font-bold text-sm mb-4">
                   {p.label}
                 </p>
-                
-                <div className="flex flex-row items-center justify-center gap-6">
-                  {/* icon */}
-                  <div className="relative w-[50px] h-[50px] flex-shrink-0">
-                    <Image
-                      src={p.icon}
-                      alt={p.label}
-                      fill
-                      className="object-contain"
-                      sizes="50px"
-                    />
+
+                <div className="flex flex-row items-center justify-center gap-5">
+                  <div className="relative w-12 h-12 flex-shrink-0">
+                    <Image src={p.icon} alt={p.label} fill className="object-contain" sizes="48px" />
                   </div>
-                  
-                  {/* points list */}
-                  <ul className="text-left text-black list-disc space-y-1">
+                  <ul className="text-left text-slate-800 list-disc space-y-1 text-sm md:text-base pl-4">
                     {p.points.map((pt) => (
-                      <li
-                        key={pt}
-                        className="capitalize"
-                        style={{
-                          fontFamily: "'Open Sans', sans-serif",
-                          fontWeight: 400,
-                          fontSize: "15px",
-                          lineHeight: "1.5",
-                        }}
-                      >
+                      <li key={pt} className="capitalize">
                         {pt}
                       </li>
                     ))}
@@ -216,115 +158,72 @@ export default function ValueEducationProgramPage() {
           </div>
         </div>
 
-        {/* Quote banner */}
-        <div className="bg-[#0060a8] border-t border-white/30 py-4 px-6 text-center">
-          <p
-            className="text-white/90 max-w-[1100px] mx-auto tracking-wide"
-            style={{
-              fontFamily: "'Open Sans', sans-serif",
-              fontWeight: 300,
-              fontSize: "16px",
-            }}
-          >
-            We Believe True Education Is Not Only About Acquiring Knowledge — It Is About Building A Strong Mind, Compassionate Heart, And Purposeful Soul.
+        <div className="bg-[#005089] border-t border-white/20 py-4 px-6 text-center">
+          <p className="text-white/95 max-w-4xl mx-auto text-sm md:text-base">
+            True education is not only about acquiring knowledge — it builds a strong mind,
+            compassionate heart, and purposeful soul.
           </p>
         </div>
       </section>
 
-      {/* ── What We Do ───────────────────────────────────────────── */}
       <section className="py-12 md:py-16 bg-white">
-        <h2 className="section-title mb-10">What We Do</h2>
-        <div className="w-full px-6 md:px-16 flex flex-col lg:flex-row gap-8 lg:gap-12 items-start max-w-[1100px] mx-auto">
-          {/* text */}
-          <div
-            className="flex-1"
-            style={{
-              fontFamily: "'Open Sans', sans-serif",
-              fontWeight: 400,
-              fontSize: "18px",
-              lineHeight: "1.6",
-              color: "#333",
-              textAlign: "left",
-            }}
-          >
-            <p className="mb-4">
-              Our Value Education sessions are structured with a practical and engaging approach including workshops, classroom sessions, real-life examples, habit-building practices, and student activities.<br />
-              Through our program, students learn to develop:
-            </p>
-            <ul className="list-disc ml-5 space-y-1 mb-6 text-gray-800">
-              {whatWeDoPoints.map((pt) => (
-                <li key={pt} className="pl-1">{pt}</li>
-              ))}
-            </ul>
-            <p>
-              This initiative helps students build a strong foundation of values, character, and inner strength — preparing them not only for academic success, but for life.
-            </p>
-          </div>
+        <div className="container mx-auto px-6 md:px-14 max-w-5xl">
+          <h2 className="section-title mb-10">What We Do</h2>
+          <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+            <div className="flex-1 space-y-4 text-slate-700 text-base md:text-lg leading-relaxed">
+              <p>
+                Our sessions use interactive workshops, real-life scenarios, and habit-building
+                activities so students develop:
+              </p>
+              <ul className="list-disc ml-5 space-y-1.5 text-slate-800">
+                {whatWeDoPoints.map((pt) => (
+                  <li key={pt} className="pl-1">
+                    {pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          {/* image */}
-          <div className="flex-shrink-0 w-full lg:w-[360px]">
-            <div className="relative w-full lg:w-[360px] h-[300px] lg:h-[400px] rounded-[16px] overflow-hidden shadow-md">
-              <Image
-                src="/ValueEducation/ImgInnexttopara.png"
-                alt="Value Education classroom session"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 360px"
-              />
+            <div className="flex-shrink-0 w-full lg:w-[360px]">
+              <div className="relative w-full lg:w-[360px] h-[280px] lg:h-[380px] rounded-2xl overflow-hidden shadow-md">
+                <Image
+                  src="/ValueEducation/ImgInnexttopara.png"
+                  alt="Value Education classroom session"
+                  fill
+                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 100vw, 360px"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Impact ───────────────────────────────────────────────── */}
-      <section className="bg-[#005fa5] py-12 px-6 md:px-16 lg:px-24">
+      <section className="bg-[#005fa5] py-12 px-6 md:px-14">
         <h2 className="section-title !text-white mb-8">Impact</h2>
-        <div
-          className="max-w-[968px] mx-auto text-white"
-          style={{
-            fontFamily: "'Open Sans', sans-serif",
-            fontWeight: 400,
-            fontSize: "20px",
-            lineHeight: "160%",
-          }}
-        >
-          <p className="mb-3">Through this program, students become:</p>
-          <ul className="list-disc list-inside space-y-1 mb-4">
+        <div className="max-w-4xl mx-auto text-white text-base md:text-lg leading-relaxed">
+          <p className="mb-3 font-medium">Through this program, students become:</p>
+          <ul className="list-disc list-inside space-y-1.5 mb-4">
             {impactPoints.map((pt) => (
               <li key={pt}>{pt}</li>
             ))}
           </ul>
-          <p>They evolve into responsible, capable, value–driven future leaders.</p>
+          <p className="font-semibold text-[#FFE0A3]">
+            They evolve into responsible, capable, value-driven future leaders.
+          </p>
         </div>
       </section>
 
-      {/* ── Our Focus ────────────────────────────────────────────── */}
-      <section className="py-14 md:py-20 bg-white">
-        <h2 className="section-title mb-12">Our Focus</h2>
-        <div className="w-full px-6 md:px-16 lg:px-24">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-3 max-w-[1200px] mx-auto">
-            <ul
-              className="list-disc list-inside space-y-3"
-              style={{
-                fontFamily: "'Open Sans', sans-serif",
-                fontWeight: 600,
-                fontSize: "19px",
-                color: "#202020",
-              }}
-            >
+      <section className="py-12 md:py-16 bg-white">
+        <div className="container mx-auto px-6 md:px-14 max-w-5xl">
+          <h2 className="section-title mb-10">Our Focus</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-3 text-slate-800 font-semibold text-base md:text-lg">
+            <ul className="list-disc list-inside space-y-2.5">
               {focusLeft.map((pt) => (
                 <li key={pt}>{pt}</li>
               ))}
             </ul>
-            <ul
-              className="list-disc list-inside space-y-3"
-              style={{
-                fontFamily: "'Open Sans', sans-serif",
-                fontWeight: 600,
-                fontSize: "19px",
-                color: "#202020",
-              }}
-            >
+            <ul className="list-disc list-inside space-y-2.5">
               {focusRight.map((pt) => (
                 <li key={pt}>{pt}</li>
               ))}
@@ -333,17 +232,19 @@ export default function ValueEducationProgramPage() {
         </div>
       </section>
 
-      {/* ── Testimonials ─────────────────────────────────────────── */}
-      <StoriesOfChange 
-        title="STORIES OF CHANGE" 
+      <StoriesOfChange
+        title="STORIES OF CHANGE"
+        showReadMore={false}
+        showViewMore={false}
         stories={testimonials.map((t, i) => ({
           id: `ve-story-${i}`,
           name: t.name,
           quote: `"${t.quote}"`,
-          image: t.image
-        }))} 
+          image: t.image,
+        }))}
       />
 
+      <ProgramCtaBanner programName="Value Education" causeCode="education" />
     </main>
   );
 }

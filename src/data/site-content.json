@@ -203,7 +203,7 @@
     "key": "activities.education.slider3",
     "label": "Education — Slider Image 3",
     "type": "IMAGE",
-    "value": "/new/Education/Slider3.png",
+    "value": "/new/Education/Slider3.webp",
     "page": "activities/access-to-education",
     "section": "Hero Slider"
   },
